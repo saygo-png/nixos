@@ -142,6 +142,7 @@ in {
             addons.ublock-origin
             addons.gruvbox-dark-theme
             addons.close-tabs-shortcuts
+            addons.auto-tab-discard
           ];
           settings = let
             ublock-origin = "uBlock0@raymondhill.net";
