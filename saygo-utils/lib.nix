@@ -29,14 +29,17 @@ in {
     (lib.unique (map lib.trim (lib.concatMap (lib.splitString ",") (fields " *x-runtime-inputs:(.*)"))));
 
   withProcess = src: haskellPackages:
-    haskellPackages.extend (_: super: {
+    haskellPackages.extend (self: super: {
       shh = super.shh.override {
-        process =
-          pkgs.haskell.lib.compose.overrideCabal (drv: {
-            inherit src;
-            libraryToolDepends = drv.libraryToolDepends or [] ++ [pkgs.autoreconfHook];
-          })
-          super.process_1_6_28_0;
+        process = self.mkDerivation {
+          pname = "process";
+          version = src.shortRev or "fork";
+          inherit src;
+          libraryHaskellDepends = with self; [base deepseq directory filepath os-string unix];
+          libraryToolDepends = [pkgs.autoreconfHook];
+          doCheck = false;
+          license = lib.licenses.bsd3;
+        };
       };
       shh-extras = pkgs.haskell.lib.compose.dontCheck super.shh-extras;
     });

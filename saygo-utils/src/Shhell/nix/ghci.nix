@@ -1,10 +1,10 @@
-# GHCi with haskeline 0.8.4.1
+# GHCi with shhell's patches
 {
   lib,
   makeBinaryWrapper,
   runCommand,
   hp,
-  env ? hp.ghc,
+  env,
 }: let
   inherit (hp.ghc) version;
   # GHC's build fills in this template; nothing else in it needs changing.
@@ -27,25 +27,6 @@
     configureFlags = ["-finternal-interpreter"];
     isExecutable = true;
     enableSharedExecutables = true;
-    executableHaskellDepends = with hp; [
-      array
-      base
-      bytestring
-      containers
-      deepseq
-      directory
-      exceptions
-      filepath
-      ghc
-      ghc-boot
-      ghc-prim
-      ghci
-      haskeline_0_8_4_1
-      process
-      time
-      transformers
-      unix
-    ];
     license = lib.licenses.bsd3;
     mainProgram = "ghc";
   };

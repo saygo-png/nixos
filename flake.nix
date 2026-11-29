@@ -226,10 +226,6 @@
             niceHaskell = inputs.niceHaskell.outputs.niceHaskell.${system};
             processSrc = inputs.process;
           };
-        # GHCi that reads the XDG haskeline config, see resources/saygo-utils/src/Shhell/nix/ghci.nix.
-        ghci = pkgsFor.${system}.callPackage ./saygo-utils/src/Shhell/nix/ghci.nix {
-          hp = pkgsFor.${system}.haskellPackages;
-        };
       }
     );
 
