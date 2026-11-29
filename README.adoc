@@ -56,7 +56,6 @@ Some annoying things which I can't quite get to be declarative or don't want to:
 
 - Change Carlas engine to jack, continuous rack.
 - Change Librewolf theme to gruvbox.
-- Install Anki addons.
 - Copy over Krita settings from my backup.
 - Install Steam games and retype their launch options.
 - Create a hashed password file.

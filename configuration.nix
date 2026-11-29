@@ -172,11 +172,6 @@ in {
   };
 
   programs = {
-    appimage = {
-      enable = true;
-      binfmt = true;
-    };
-
     gnupg.agent = {
       enable = true;
       enableSSHSupport = true;
@@ -239,8 +234,6 @@ in {
       libnotify # Notifications (notify-send)
       ntfs3g # ntfs filesystem interop (windows fs)
 
-      # GUI.
-      anki # Flashcards
       keepassxc # Password manager
     ]
     ++ [

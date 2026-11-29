@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   environment.systemPackages = [
     pkgs.kdePackages.dolphin
-    pkgs.kdePackages.ark
   ];
 
   # Fixes dolphin not having mime types.

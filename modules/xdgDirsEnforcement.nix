@@ -64,7 +64,6 @@ in {
     home = {
       directories = [
         ".local/share/PrismLauncher"
-        ".local/share/Anki2"
         ".local/share/drug2"
         ".local/share/gnupg"
         ".local/bin"
@@ -98,7 +97,6 @@ in {
           ".local/share/nvim"
           ".local/share/zoxide"
 
-          ".cache/Anki"
           ".cache/Borg"
           ".cache/keepassxc"
 
