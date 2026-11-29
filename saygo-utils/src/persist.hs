@@ -14,9 +14,9 @@ import Relude
 import System.Directory (listDirectory)
 import System.FilePath ((</>))
 import System.IO (hPutStrLn)
-import System.Process (readProcess)
 import System.Posix.Files (deviceID, fileSize, getSymbolicLinkStatus, isDirectory, isSymbolicLink, readSymbolicLink)
 import System.Posix.Types (DeviceID)
+import System.Process (readProcess)
 
 data Command = Lost Bool | Unused
 

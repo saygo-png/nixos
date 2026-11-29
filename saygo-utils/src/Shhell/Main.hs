@@ -45,10 +45,13 @@ import System.Posix.Resource (Resource (ResourceOpenFiles), ResourceLimit (..), 
 ghcEnv :: OsPath
 ghcEnv = unsafeEncodeUtf $ fromJust $(TH.lift =<< TH.runIO (lookupEnv "SHHELL_GHC_ENV"))
 
+ghcLibDir :: OsPath
+ghcLibDir = unsafeEncodeUtf $ fromJust $(TH.lift =<< TH.runIO (lookupEnv "SHHELL_GHC_LIBDIR"))
+
 ghcBin, ghcExe, ghciExe :: OsPath
 ghcBin = ghcEnv </> [osp|bin|]
 ghcExe = ghcBin </> [osp|ghc|]
--- GHCi with a newer haskeline that reads the XDG config, see ghci.nix.
+-- GHC with shhell's GHCi patches, see nix/ghci.nix.
 ghciExe = unsafeEncodeUtf $ fromJust $(TH.lift =<< TH.runIO (lookupEnv "SHHELL_GHCI"))
 
 -------------------------------------------------------------------------------
@@ -205,4 +208,4 @@ main = do
     linkArgs = foldMap (\l -> [[pstr|-pgml|], getOsString l, [pstr|-pgml-supports-no-pie|]]) linkCache
     quiet = [[pstr|-v0|] | not optDebug]
 
-  executeFile (getOsString ghciExe) False (rtsArgs <> [[pstr|-fobject-code|], [pstr|-package-env|], [pstr|-|]] <> fileArgs <> linkArgs <> quiet) Nothing
+  executeFile (getOsString ghciExe) False ([[pstr|--interactive|], [pstr|-B|] <> getOsString ghcLibDir] <> rtsArgs <> [[pstr|-fobject-code|], [pstr|-package-env|], [pstr|-|]] <> fileArgs <> linkArgs <> quiet) Nothing

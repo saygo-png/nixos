@@ -10,10 +10,7 @@
 }: let
   saygo = import ./lib.nix {inherit niceHaskell pkgs;};
 
-  shellEnv = saygo.shellEnv {
-    inherit haskellPackages;
-    shellPackages = saygo.withProcess processSrc haskellPackages;
-  };
+  shellEnv = saygo.shellEnv {inherit haskellPackages processSrc;};
 
   # Each program is built on its own, from the cabal file, its own source and
   # src/Bin.hs, so changing one rebuilds only that one. shhell's helpers are
@@ -21,7 +18,7 @@
   programs = saygo.programs {
     inherit haskellPackages;
     env.RUNTIME_INPUTS = saygo.runtimeInputs;
-    groups.shhell = {
+    shhell = {
       executables = ["shhell" "ghc-link-cache" "shhell-bench"];
       files = [./src/Shhell];
       env = shellEnv;

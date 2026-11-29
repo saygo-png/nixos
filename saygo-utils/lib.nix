@@ -21,12 +21,6 @@
         cabal2nix = ./cabal.nix;
       }
       // args);
-in {
-  inherit mkPackage;
-
-  runtimeInputs =
-    lib.concatMapStrings (name: "${name} ${lib.getBin pkgs.${name}}\n")
-    (lib.unique (map lib.trim (lib.concatMap (lib.splitString ",") (fields " *x-runtime-inputs:(.*)"))));
 
   withProcess = src: haskellPackages:
     haskellPackages.extend (self: super: {
@@ -43,11 +37,18 @@ in {
       };
       shh-extras = pkgs.haskell.lib.compose.dontCheck super.shh-extras;
     });
+in {
+  inherit mkPackage;
+
+  runtimeInputs =
+    lib.concatMapStrings (name: "${name} ${lib.getBin pkgs.${name}}\n")
+    (lib.unique (map lib.trim (lib.concatMap (lib.splitString ",") (fields " *x-runtime-inputs:(.*)"))));
 
   shellEnv = {
     haskellPackages,
-    shellPackages,
+    processSrc,
   }: let
+    shellPackages = withProcess processSrc haskellPackages;
     ghcEnv = shellPackages.ghcWithPackages (p: [
       p.Glob
       p.PyF
@@ -61,33 +62,31 @@ in {
     ]);
   in {
     SHHELL_GHC_ENV = "${ghcEnv}";
-    SHHELL_GHCI = "${pkgs.callPackage ./src/Shhell/nix/ghci.nix {
-      hp = haskellPackages;
-      env = ghcEnv;
-    }}/bin/ghci";
+    SHHELL_GHC_LIBDIR = "${ghcEnv}/lib/ghc-${haskellPackages.ghc.version}/lib";
+    SHHELL_GHCI = "${pkgs.callPackage ./src/Shhell/nix/ghci.nix {hp = haskellPackages;}}/bin/ghc";
   };
 
   programs = {
     haskellPackages,
     env,
-    groups,
+    shhell,
   }: let
-    groupOf = name: lib.findFirst (group: lib.elem name groups.${group}.executables) (lib.removeSuffix ".hs" (baseNameOf executables.${name})) (lib.attrNames groups);
+    build = names: extra:
+      mkPackage haskellPackages {
+        src = source ([./src/Bin.hs] ++ map (name: ./. + "/${executables.${name}}") names ++ extra.files or []);
+        overrideCabal = {
+          pname = "saygo-utils-${lib.head names}";
+          isLibrary = false;
+          buildTarget = toString (map (name: "exe:${name}") names);
+          env = env // extra.env or {};
+        };
+      };
+    shhellPackage = build shhell.executables shhell;
   in
-    lib.concatMapAttrs (group: names: let
-      extra = groups.${group} or {};
-    in
-      lib.genAttrs names (_:
-        mkPackage haskellPackages {
-          src = source ([./src/Bin.hs] ++ map (name: ./. + "/${executables.${name}}") names ++ extra.files or []);
-          overrideCabal = {
-            pname = "saygo-utils-${group}";
-            isLibrary = false;
-            buildTarget = toString (map (name: "exe:${name}") names);
-            env = env // extra.env or {};
-          };
-        }))
-    (lib.groupBy groupOf (lib.attrNames executables));
+    lib.genAttrs (lib.attrNames executables) (name:
+      if lib.elem name shhell.executables
+      then shhellPackage
+      else build [name] {});
 
   join = {
     programs,

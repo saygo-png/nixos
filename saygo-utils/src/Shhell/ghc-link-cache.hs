@@ -199,9 +199,11 @@ main :: IO ()
 main = do
   raw <- Env.getArgs
   case raw of
-    [_, flag, name] | flag == [pstr|--print-file-name|], Just answer <- L.lookup name fileNames -> do
-      BS8.putStrLn (fromShort (getPosixString answer))
-      exitSuccess
+    [_, flag, name]
+      | flag == [pstr|--print-file-name|]
+      , Just answer <- L.lookup name fileNames -> do
+          BS8.putStrLn (fromShort (getPosixString answer))
+          exitSuccess
     _ -> pass
   -- If anything about caching goes wrong, just link. The C compiler reads
   -- response files itself, so the original arguments are passed on.
