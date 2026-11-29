@@ -3,6 +3,7 @@
   pkgs,
   inputs,
   system,
+  config,
   ...
 }: let
   # A new build of Mesa or of GE-Proton's DXVK throws away the shaders games have
@@ -10,6 +11,12 @@
   # come from nixpkgs-gpu, which only changes when its pinned revision does.
   gpuPkgs = inputs.nixpkgs-gpu.legacyPackages.${system};
 in {
+  const.gamingVars = {
+    PROTON_LOCAL_SHADER_CACHE = "1";
+    MESA_SHADER_CACHE_MAX_SIZE = "100G";
+    AMD_VULKAN_ICD = "RADV";
+  };
+
   hardware.graphics = {
     package = gpuPkgs.mesa;
     package32 = gpuPkgs.pkgsi686Linux.mesa;
@@ -72,18 +79,18 @@ in {
   # ];
 
   programs = {
-    gamemode.enable = true;
     steam = {
       enable = true;
       gamescopeSession.enable = true;
       extraCompatPackages = [gpuPkgs.proton-ge-bin];
-      extraPackages = [pkgs.gamemode];
     };
   };
 
   # Windows-style thread synchronization in the kernel, for Proton with
   # PROTON_USE_NTSYNC=1. Cheaper than its fallbacks in CPU-bound games.
   boot.kernelModules = ["ntsync"];
+
+  environment.variables = config.const.gamingVars;
 
   # Taken from https://github.com/fufexan/nix-gaming
   boot.kernel.sysctl = {

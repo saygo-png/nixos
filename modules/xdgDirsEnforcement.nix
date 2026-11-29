@@ -32,10 +32,10 @@ in {
   nixpkgs.overlays = [
     (_final: prev: {
       steam = prev.steam.override {
+        extraEnv = config.const.gamingVars;
         extraBwrapArgs =
           ["--bind $XDG_DATA_HOME/steam-home $HOME"]
-          ++ map (dir: "--ro-bind-try $HOME/${dir} $HOME/${dir}") [
-            ".config/MangoHud"
+          ++ map (dir: "--ro-bind $HOME/${dir} $HOME/${dir}") [
             ".config/dconf"
             ".config/fontconfig"
             ".config/gtk-2.0"
@@ -44,6 +44,11 @@ in {
             ".icons"
             ".local/share/icons"
             ".themes"
+          ]
+          ++ map (dir: "--bind $HOME/${dir} $HOME/${dir}") [
+            ".cache/mesa_shader_cache"
+            ".cache/mesa_shader_cache_db"
+            ".cache/radv_builtin_shaders"
           ]
           ++ [
             "--unsetenv XDG_CACHE_HOME"
