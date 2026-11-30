@@ -252,11 +252,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795976761,
-        "narHash": "sha256-l/RhiFAdW7EKU5N/9nihOh2dyq0i+uHGrrzw9ULTt7M=",
+        "lastModified": 1796014961,
+        "narHash": "sha256-Ku6JZQkousquKbEWxx+OM6l3ruqV6un74A6LyLjBs4A=",
         "owner": "saygo-png",
         "repo": "neovim-config",
-        "rev": "6b6a44edd2d2267bd6fc80c5edbbe02cd59f323b",
+        "rev": "7e6f9a3e7fc4978479e4666bef8b13138681bd45",
         "type": "github"
       },
       "original": {
