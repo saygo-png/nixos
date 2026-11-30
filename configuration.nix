@@ -460,6 +460,7 @@ in {
 
       programs.fastfetch = {
         enable = true;
+        package = pkgs.fastfetch-unwrapped;
         settings.modules = [
           "title"
           "separator"
