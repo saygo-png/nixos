@@ -4,8 +4,11 @@
   system,
   ...
 }: {
-  custom.allowedUnfreePkgs = [
-    pkgs.claude-code
+  custom.allowedUnfreePkgs = [pkgs.claude-code];
+
+  custom.persist.home.directories = [
+    ".local/state/agent-sandbox"
+    ".config/claude"
   ];
 
   environment.systemPackages = [
@@ -30,12 +33,8 @@
             pkgs.nix-tree
           ];
         rwDirs = ["$HOME/.config/claude"];
-        roFiles = [
-          "$HOME/.config/git/config"
-        ];
-        env = {
-          CLAUDE_CONFIG_DIR = "$HOME/.config/claude";
-        };
+        roFiles = ["$HOME/.config/git/config"];
+        env.CLAUDE_CONFIG_DIR = "$HOME/.config/claude";
       }
     )
   ];
