@@ -22,21 +22,23 @@
       }
       // args);
 
-  withProcess = src: haskellPackages:
-    haskellPackages.extend (self: super: {
-      shh = super.shh.override {
-        process = self.mkDerivation {
-          pname = "process";
-          version = src.shortRev or "fork";
-          inherit src;
-          libraryHaskellDepends = with self; [base deepseq directory filepath os-string unix];
-          libraryToolDepends = [pkgs.autoreconfHook];
-          doCheck = false;
-          license = lib.licenses.bsd3;
-        };
+  # shh and shh-extras built with the process fork. Handed to callPackage
+  # instead of extending haskellPackages, which would make a new package set
+  # and evaluate every Haskell dependency again.
+  withProcess = src: haskellPackages: rec {
+    shh = haskellPackages.shh.override {
+      process = haskellPackages.mkDerivation {
+        pname = "process";
+        version = src.shortRev or "fork";
+        inherit src;
+        libraryHaskellDepends = with haskellPackages; [base deepseq directory filepath os-string unix];
+        libraryToolDepends = [pkgs.autoreconfHook];
+        doCheck = false;
+        license = lib.licenses.bsd3;
       };
-      shh-extras = pkgs.haskell.lib.compose.dontCheck super.shh-extras;
-    });
+    };
+    shh-extras = pkgs.haskell.lib.compose.dontCheck (haskellPackages.shh-extras.override {inherit shh;});
+  };
 in {
   inherit mkPackage;
 
@@ -48,11 +50,12 @@ in {
     haskellPackages,
     processSrc,
   }: let
-    shellPackages = withProcess processSrc haskellPackages;
-    ghcEnv = shellPackages.ghcWithPackages (p: [
+    shhWithProcess = withProcess processSrc haskellPackages;
+    ghcEnv = haskellPackages.ghcWithPackages (p: [
       p.Glob
       p.PyF
-      (mkPackage shellPackages {
+      (mkPackage haskellPackages {
+        dependencies = shhWithProcess;
         src = source [./src/Shhell/Direnv.hs ./src/Shhell/Prompt.hs ./src/Shhell/Use.hs];
         overrideCabal = {
           buildTarget = "lib:saygo-utils";

@@ -7,7 +7,11 @@
   system,
   conHome,
   ...
-}: {
+}: let
+  # Built with the system's pkgs, so they share its GHC and Haskell packages.
+  inherit (inputs.saybar.lib.packagesFor pkgs) saybar;
+  inherit (inputs.saywallpaper.lib.packagesFor pkgs) saywallpaper;
+in {
   imports = lib.my.withModules ["flameshot.nix"];
 
   # Saves permission info from access portals.
@@ -65,7 +69,7 @@
 
   environment.systemPackages = [
     pkgs.xwayland-satellite
-    inputs.saywallpaper.packages.${pkgs.stdenv.hostPlatform.system}.saywallpaper
+    saywallpaper
     pkgs.wl-clipboard
   ];
 
@@ -91,7 +95,7 @@
       saywallpaper =
         mkNiriService {
           description = "Saywallpaper wallpaper daemon for Niri";
-          ExecStart = "${lib.getExe inputs.saywallpaper.packages.${system}.saywallpaper} -i ${conHome}/.config/wallpaper.raw";
+          ExecStart = "${lib.getExe saywallpaper} -i ${conHome}/.config/wallpaper.raw";
         }
         // {
           environment.WAYLAND_DEBUG = "1";
@@ -99,7 +103,7 @@
       saybar =
         mkNiriService {
           description = "Saybar status bar for Niri";
-          ExecStart = lib.getExe inputs.saybar.packages.${system}.saybar;
+          ExecStart = lib.getExe saybar;
         }
         // {
           path = [self.packages.${system}.saygo-utils];
