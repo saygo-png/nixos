@@ -293,6 +293,8 @@ in {
   # gpg-agent is the SSH agent (programs.gnupg.agent.enableSSHSupport).
   services.gnome.gcr-ssh-agent.enable = false;
 
+  services.bootvine.enable = true;
+
   # Automount component (does not automount by itself).
   services.udisks2 = {
     enable = true;
