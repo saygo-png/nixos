@@ -190,58 +190,56 @@ in {
   };
 
   # System packages.
-  environment.systemPackages = with pkgs;
-    [
-      # Audio
-      airwindows-lv2 # DeBess in the Carla mic chain
+  environment.systemPackages = [
+    # Audio
+    pkgs.airwindows-lv2 # DeBess in the Carla mic chain
 
-      # Nix.
-      alejandra # Nix formatter
-      nix-tree # Reverse dependency search
+    # Nix.
+    pkgs.alejandra # Nix formatter
+    pkgs.nix-tree # Reverse dependency search
 
-      # All the archive garbage.
-      zip
-      _7zz
-      unzip
-      unrar-free
-      atool # Unified CLI for all of these
+    # All the archive garbage.
+    pkgs.zip
+    pkgs._7zz
+    pkgs.unzip
+    pkgs.unrar-free
+    pkgs.atool # Unified CLI for all of these
 
-      # CLI.
-      eza
-      vis
-      bonk
-      entr
-      ncdu
-      python3
-      exiftool
-      hyperfine
-      moreutils
-      alsa-utils
-      hydra-check
-      moor # Pager
-      jq # Json parser
-      gcc # C compiling
-      wget # Downloader
-      tokei # Line counter
-      udiskie # Auto mount
-      gnumake # C compiling
-      file # File identifier
-      cookiecutter # Templates
-      htop-vim # TUI task manager
-      pulsemixer # Volume control
-      fourmolu # Haskell formatter
-      ripgrep # Multithreaded grep
-      imagemagick_light # Image mainpulation
-      libnotify # Notifications (notify-send)
-      ntfs3g # ntfs filesystem interop (windows fs)
+    # CLI.
+    pkgs.eza
+    pkgs.vis
+    pkgs.bonk
+    pkgs.entr
+    pkgs.ncdu
+    pkgs.python3
+    pkgs.exiftool
+    pkgs.hyperfine
+    pkgs.moreutils
+    pkgs.alsa-utils
+    pkgs.hydra-check
+    pkgs.moor # Pager
+    pkgs.jq # Json parser
+    pkgs.gcc # C compiling
+    pkgs.wget # Downloader
+    pkgs.tokei # Line counter
+    pkgs.udiskie # Auto mount
+    pkgs.gnumake # C compiling
+    pkgs.file # File identifier
+    pkgs.cookiecutter # Templates
+    pkgs.htop-vim # TUI task manager
+    pkgs.pulsemixer # Volume control
+    pkgs.ripgrep # Multithreaded grep
+    pkgs.imagemagick_light # Image mainpulation
+    pkgs.libnotify # Notifications (notify-send)
+    pkgs.ntfs3g # ntfs filesystem interop (windows fs)
 
-      keepassxc # Password manager
-    ]
-    ++ [
-      # Haskell.
-      pkgs.cabal-install
-      pkgs.ghc # Haskell compiler for the LSP
-    ];
+    pkgs.keepassxc # Password manager
+
+    # Haskell.
+    pkgs.fourmolu # Haskell formatter
+    pkgs.cabal-install
+    pkgs.ghc # Haskell compiler for the LSP
+  ];
 
   # Create media folder in root
   systemd.tmpfiles.rules = ["d /media 0755 root root"];
