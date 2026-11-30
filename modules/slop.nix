@@ -17,7 +17,7 @@
         allowNix = true;
         allowUnixSockets = true;
         allowedPackages =
-          inputs.agent-sandbox.lib.${pkgs.system}.commonTools
+          inputs.agent-sandbox.lib.${system}.commonTools
           ++ [
             pkgs.cabal-install
             pkgs.ghc
