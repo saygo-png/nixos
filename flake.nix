@@ -24,9 +24,9 @@
     neovim-config = {
       url = "github:saygo-png/neovim-config";
       inputs = {
+        nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
         systems.follows = "systems";
-        nixvim.inputs.nixpkgs.follows = "nixpkgs";
         nixvim.inputs.flake-parts.follows = "flake-parts";
       };
     };
