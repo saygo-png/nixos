@@ -1,4 +1,8 @@
 {lib, ...}: {
+  # The Steam module turns this on. It is only for 32-bit programs that use ALSA directly
+  # (Proton and most games use pulse), and its 32-bit pipewire is ~1000 derivations to evaluate.
+  services.pipewire.alsa.support32Bit = lib.mkForce false;
+
   # RealtimeKit service, which hands out realtime scheduling priority to user processes on demand. For example, the PulseAudio server uses this to acquire realtime priority.
   security.rtkit.enable = true;
 
