@@ -28,6 +28,7 @@ in {
       "terminal.nix"
       "constants.nix"
 
+      "slop.nix"
       "gaming.nix"
       "lazyPackages.nix"
       "zathura.nix"

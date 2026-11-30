@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agent-sandbox": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795984979,
+        "narHash": "sha256-sOFwQ23ObDOhbAez0YWQBmQy6Afp4PSyXNUKb+rTpk8=",
+        "owner": "archie-judd",
+        "repo": "agent-sandbox.nix",
+        "rev": "6d8b4ecfe39efea732adb2f85909ab288600d0c0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "archie-judd",
+        "repo": "agent-sandbox.nix",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -405,6 +425,7 @@
     },
     "root": {
       "inputs": {
+        "agent-sandbox": "agent-sandbox",
         "crane": "crane",
         "disko": "disko",
         "drugtracker2": "drugtracker2",
