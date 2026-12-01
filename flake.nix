@@ -3,10 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # nixpkgs-unstable-frozen.url = "github:nixos/nixpkgs/29916453413845e54a65b8a1cf996842300cd299";
 
-    # see modules/gaming.nix.
+    # Mesa and GE-Proton, see nix-meta/pins.nix.
     nixpkgs-gpu.url = "github:nixos/nixpkgs/d4f25a3e562008648d45bcf2d70bcc7422cad84e";
+    # nixpkgs-unstable-frozen.url = "github:nixos/nixpkgs/29916453413845e54a65b8a1cf996842300cd299";
 
     # Used for faster niri builds.
     crane.url = "github:ipetkov/crane";
@@ -165,6 +165,11 @@
     # pkgs-frozen = eachSystem (system: import inputs.nixpkgs-unstable-frozen {inherit system;});
     treefmtEval = eachSystem (system: inputs.treefmt-nix.lib.evalModule pkgsFor.${system} ./nix-meta/treefmt.nix);
 
+    pinsLib = import ./nix-meta/pins.nix {
+      inherit lib inputs;
+      system = "x86_64-linux";
+    };
+
     devEnvs = pkgs: {
       typst = [pkgs.typst pkgs.tinymist];
     };
@@ -176,6 +181,7 @@
     };
 
     commonModules = [
+      ({pkgs, ...}: {_module.args.pins = pinsLib.packages pkgs;})
       inputs.disko.nixosModules.disko
       inputs.impermanence.nixosModules.impermanence
       {
@@ -273,6 +279,9 @@
         });
     in
       mkEnvs (devEnvs pkgs));
+
+    # For update-pins.
+    pins = pinsLib.current self.nixosConfigurations.pc.pkgs;
 
     # What comma-bg evaluates and builds when it launches a lazy package.
     lazyPackages =

@@ -1,0 +1,26 @@
+{
+  "haskell-language-server": {
+    "input": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+    "name": "haskell-language-server-2.15.0.0",
+    "path": "/nix/store/fc7lnmqnv63rdhdz7s8c7g7x8ljpxz2v-haskell-language-server-2.15.0.0",
+    "version": "2.15.0.0"
+  },
+  "mesa": {
+    "input": "sha256-x9sADJvoVG0L6RejZB+/BB4YiGZFBZrfTlhF4uBq1tQ=",
+    "name": "mesa-26.3.0",
+    "path": "/nix/store/x6c8ff2w13g4s2xr5bw2algpn7sb2k2f-mesa-26.3.0",
+    "version": "26.3.0"
+  },
+  "mesa32": {
+    "input": "sha256-x9sADJvoVG0L6RejZB+/BB4YiGZFBZrfTlhF4uBq1tQ=",
+    "name": "mesa-26.3.0",
+    "path": "/nix/store/rx63m5m9b8lm65zsy5dq7318apjyzgbr-mesa-26.3.0",
+    "version": "26.3.0"
+  },
+  "proton-ge": {
+    "input": "sha256-x9sADJvoVG0L6RejZB+/BB4YiGZFBZrfTlhF4uBq1tQ=",
+    "name": "proton-ge-bin-GE-Proton11-12",
+    "path": "/nix/store/lyrfmfqxl6lnc1qljz73z0hgnacplv4r-proton-ge-bin-GE-Proton11-12-steamcompattool",
+    "version": "GE-Proton11-12"
+  }
+}

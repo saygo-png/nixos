@@ -7,6 +7,8 @@ The config closure is around 20GB. At runtime it uses lightweight software like 
 
 Things that are used rarely are fetched at runtime via lazy packages and devshells or various other tools (such as `:use` in Shhell, `nr`, `snr`, `comma` and `comma-bg`).
 
+Things that are fat to eval are pinned by their store hash and fetched via `builtins.fetchClosure` to skip eval time and just fetch from cache.
+
 I try to minimize shellscripts favouring Haskell instead, which can be seen in `saygo-utils`
 
 === Structure

@@ -282,7 +282,8 @@ in {
   nix = {
     channel.enable = false;
     settings = {
-      experimental-features = ["nix-command" "flakes"];
+      # fetch-closure for nix-meta/pins.nix.
+      experimental-features = ["nix-command" "flakes" "fetch-closure"];
       download-buffer-size = 524288000; # 500mb
       flake-registry = ""; # THIS IS HORRIBLE DEFAULT BEHAVIOUR
     };

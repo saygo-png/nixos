@@ -1,14 +1,31 @@
 {
   lib,
+  pins,
   pkgs,
   config,
   inputs,
   conUsername,
   ...
-}: {
-  environment.systemPackages = [
-    (inputs.neovim-config.lib.mkNeovim pkgs)
-  ];
+}: let
+  neovimConfig = inputs.neovim-config;
+
+  # neovim-config's lib.mkNeovim, with HLS from nix-meta/pins.nix.
+  neovim =
+    (neovimConfig.inputs.nixvim.lib.evalNixvim {
+      modules = [
+        "${neovimConfig}/config"
+        {nixpkgs.pkgs = pkgs;}
+        {
+          plugins.haskell-tools.hlsPackage = lib.mkForce (pkgs.callPackage "${neovimConfig}/config/pkgs/slim-hls.nix" {
+            inherit (pkgs.haskellPackages) ghc;
+            inherit (pins) haskell-language-server;
+          });
+        }
+      ];
+      extraSpecialArgs.inputs = neovimConfig.inputs;
+    }).config.build.package;
+in {
+  environment.systemPackages = [neovim];
 
   custom.persist.home.cache.directories = [
     ".config/nvim/after/syntax"

@@ -1,16 +1,10 @@
 {
   lib,
+  pins,
   pkgs,
-  inputs,
-  system,
   config,
   ...
-}: let
-  # A new build of Mesa or of GE-Proton's DXVK throws away the shaders games have
-  # compiled, and Steam processes their shader pre-caches all over again. So both
-  # come from nixpkgs-gpu, which only changes when its pinned revision does.
-  gpuPkgs = inputs.nixpkgs-gpu.legacyPackages.${system};
-in {
+}: {
   const.gamingVars = {
     PROTON_LOCAL_SHADER_CACHE = "1";
     MESA_SHADER_CACHE_MAX_SIZE = "100G";
@@ -18,8 +12,9 @@ in {
   };
 
   hardware.graphics = {
-    package = gpuPkgs.mesa;
-    package32 = gpuPkgs.pkgsi686Linux.mesa;
+    # Pinned, see nix-meta/pins.nix.
+    package = pins.mesa;
+    package32 = pins.mesa32;
   };
 
   services.ananicy = {
@@ -56,7 +51,7 @@ in {
 
   # I only use this to play Diablo 3 sometimes, so make it lazy.
   custom.lazyPackages = let
-    proton = gpuPkgs.proton-ge-bin.steamcompattool;
+    proton = pins.proton-ge;
   in [
     (pkgs.writeShellApplication {
       name = "lutris";
@@ -82,7 +77,7 @@ in {
     steam = {
       enable = true;
       gamescopeSession.enable = true;
-      extraCompatPackages = [gpuPkgs.proton-ge-bin];
+      extraCompatPackages = [pins.proton-ge];
     };
   };
 
