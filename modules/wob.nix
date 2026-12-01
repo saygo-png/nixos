@@ -1,8 +1,7 @@
 {
   conUsername,
   lib,
-  self,
-  system,
+  saygoUtils,
   config,
   ...
 }: {
@@ -27,7 +26,7 @@
     systemd.user.services.volume = {
       Unit.Description = "Applies volume changes and shows them with wob";
       Service.StandardInput = "socket";
-      Service.ExecStart = "${lib.getExe' self.packages.${system}.saygo-utils "volume"} daemon";
+      Service.ExecStart = "${lib.getExe' saygoUtils.programs.volume "volume"} daemon";
     };
   };
 }

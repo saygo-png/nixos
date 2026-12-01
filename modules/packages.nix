@@ -1,14 +1,26 @@
 {
   lib,
-  self,
   pkgs,
   config,
-  system,
+  inputs,
+  saygoUtils,
   conHost,
   conFlakePath,
   mkLazyDesktopItem,
   ...
 }: {
+  # Built once, from the system's pkgs, for every module that uses it. Taking
+  # self.packages instead evaluates it a second time, on another nixpkgs.
+  # Modules that need one program should take it from saygoUtils.programs,
+  # which doesn't change with lazyPackages.
+  _module.args.saygoUtils = pkgs.callPackage (lib.my.relativeToRoot "saygo-utils") {
+    niceHaskell = inputs.niceHaskell.lib.forPkgs pkgs;
+    processSrc = inputs.process;
+    inherit (config.custom) lazyPackages;
+    # Not using `self` here to avoid rebuilds on all changes.
+    lazyInstallable = name: "/etc/flake-src#lazyPackages.${conHost}.${name}";
+  };
+
   custom.lazyPackages = [
     (lib.my.mkChromiumKiosk pkgs {
       name = "hordes-kiosk";
@@ -25,11 +37,7 @@
       exec = "comma-bg hordes-kiosk";
     })
 
-    (self.packages.${system}.saygo-utils.override {
-      inherit (config.custom) lazyPackages;
-      # Not using `self` here to avoid rebuilds on all changes.
-      lazyInstallable = name: "/etc/flake-src#lazyPackages.${conHost}.${name}";
-    })
+    saygoUtils
 
     (pkgs.writeShellApplication {
       name = "nrepl";

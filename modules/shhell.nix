@@ -1,13 +1,13 @@
 {
   lib,
   pkgs,
-  self,
   system,
+  saygoUtils,
   devEnvs,
   conUsername,
   ...
 }: let
-  shellPkg = lib.getExe' self.packages.${system}.saygo-utils "shhell";
+  shellPkg = lib.getExe' saygoUtils.programs.shhell "shhell";
 in {
   environment.sessionVariables.SHHELL_DEV_ENVS = builtins.toFile "dev-envs.json" (builtins.toJSON (
     lib.mapAttrs (name: packages: {

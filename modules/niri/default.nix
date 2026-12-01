@@ -1,10 +1,9 @@
 {
   lib,
   pkgs,
-  self,
   conUsername,
   inputs,
-  system,
+  saygoUtils,
   conHome,
   ...
 }: let
@@ -106,7 +105,7 @@ in {
           ExecStart = lib.getExe saybar;
         }
         // {
-          path = [self.packages.${system}.saygo-utils];
+          path = [saygoUtils];
           environment.WAYLAND_DEBUG = "1";
         };
     };

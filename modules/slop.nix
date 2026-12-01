@@ -1,9 +1,12 @@
 {
   pkgs,
   inputs,
-  system,
   ...
-}: {
+}: let
+  # Not its flake's lib, which is built from another nixpkgs instance: that
+  # evaluates stdenv and all the dependencies again.
+  agentSandbox = import inputs.agent-sandbox {inherit pkgs;};
+in {
   custom.allowedUnfreePkgs = [pkgs.claude-code];
 
   custom.persist.home.directories = [
@@ -13,14 +16,14 @@
 
   environment.systemPackages = [
     (
-      inputs.agent-sandbox.lib.${system}.mkSandbox {
+      agentSandbox.mkSandbox {
         pkg = pkgs.claude-code;
         binName = "claude";
         outName = "claude-sandboxed";
         allowNix = true;
         allowUnixSockets = true;
         allowedPackages =
-          inputs.agent-sandbox.lib.${system}.commonTools
+          agentSandbox.commonTools
           ++ [
             pkgs.cabal-install
             pkgs.ghc
