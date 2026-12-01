@@ -1,6 +1,5 @@
 # Largely based on https://bennett.dev/auto-link-pipewire-ports-wireplumber/ by Bennett Hardwick
 {
-  system,
   inputs,
   pkgs,
   lib,
@@ -22,7 +21,9 @@
 in {
   environment.systemPackages = [
     carla
-    inputs.zlequalizer.packages.${system}.zlequalizer
+    # Not its flake's packages, which are built from another nixpkgs instance:
+    # that evaluates stdenv and all the dependencies again.
+    (pkgs.callPackage "${inputs.zlequalizer}/package.nix" {})
   ];
 
   services.pipewire.extraConfig.pipewire."10-default-null-sink" = {
