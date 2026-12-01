@@ -2,7 +2,6 @@
   lib,
   pkgs,
   inputs,
-  system,
   config,
   conUsername,
   ...
@@ -10,6 +9,10 @@
   homeConfig = config.home-manager.users.${conUsername};
   configPath = lib.removePrefix (homeConfig.home.homeDirectory + "/") homeConfig.xdg.configHome;
   profileName = "librewolf-" + conUsername;
+
+  # The flake's packages output would evaluate a second nixpkgs (~1 s).
+  mozilla = import "${inputs.firefox-addons}/../../lib/mozilla.nix" {inherit lib;};
+  addons = pkgs.callPackage inputs.firefox-addons {buildMozillaXpiAddon = mozilla.mkBuildMozillaXpiAddon {inherit (pkgs) fetchurl stdenv;};};
 in {
   home-manager.users.${conUsername} = {
     # Removes .keep file from creating ~/.librewolf and ~/.mozilla
@@ -135,9 +138,7 @@ in {
         };
         extensions = {
           force = true;
-          packages = let
-            addons = inputs.firefox-addons.packages.${system};
-          in [
+          packages = [
             addons.sponsorblock
             addons.ublock-origin
             addons.gruvbox-dark-theme
