@@ -1,6 +1,6 @@
 {
   "haskell-language-server": {
-    "input": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+    "input": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
     "name": "haskell-language-server-2.15.0.0",
     "path": "/nix/store/fc7lnmqnv63rdhdz7s8c7g7x8ljpxz2v-haskell-language-server-2.15.0.0",
     "version": "2.15.0.0"
