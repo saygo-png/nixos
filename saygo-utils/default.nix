@@ -20,7 +20,6 @@
     env.RUNTIME_INPUTS = saygo.runtimeInputs;
     shhell = {
       executables = ["shhell" "ghc-link-cache" "shhell-bench"];
-      files = [./src/Shhell];
       env = shellEnv;
     };
   };

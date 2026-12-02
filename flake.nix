@@ -250,10 +250,9 @@
           inputsFrom = [self.packages.${system}.saygo-utils.env];
           env = {RUNTIME_INPUTS = self.packages.${system}.saygo-utils.runtimeInputs;} // self.packages.${system}.saygo-utils.shellEnv;
           buildInputs = [pkgs.zlib];
-          packages = [
-            hPkgs.cabal-install
-            hPkgs.haskell-language-server
-          ];
+          # Not haskell-language-server: it puts a GHC without the packages
+          # first on PATH. The editor brings its own, see modules/neovim.nix.
+          packages = [hPkgs.cabal-install];
         };
       }
     );

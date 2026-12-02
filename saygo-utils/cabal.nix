@@ -1,4 +1,4 @@
-{ mkDerivation, base, bytestring, cassava, containers
+{ mkDerivation, async, base, bytestring, cassava, containers
 , cryptohash-sha256, directory, file-io, filepath, granite, lib
 , microaeson, optparse-applicative, os-string, process, relude, shh
 , shh-extras, tasty, tasty-bench, template-haskell, text, time, tz
@@ -15,10 +15,10 @@ mkDerivation {
     shh-extras template-haskell unix yocto
   ];
   executableHaskellDepends = [
-    base bytestring cassava containers cryptohash-sha256 directory
-    file-io filepath granite microaeson optparse-applicative os-string
-    process relude shh tasty tasty-bench template-haskell text time tz
-    unix vector yocto
+    async base bytestring cassava containers cryptohash-sha256
+    directory file-io filepath granite microaeson optparse-applicative
+    os-string process relude shh tasty tasty-bench template-haskell
+    text time tz unix vector yocto
   ];
   license = "unknown";
 }

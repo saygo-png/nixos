@@ -8,6 +8,15 @@
 
   executables = lib.listToAttrs (lib.zipListsWith lib.nameValuePair (fields "executable (.*)") (fields " *main-is: *(.*)"));
 
+  # A program in its own directory, like src/Saysync, is built with all of it.
+  programSource = main:
+    ./.
+    + "/${
+      if dirOf main == "src"
+      then main
+      else dirOf main
+    }";
+
   source = files:
     lib.fileset.toSource {
       root = ./.;
@@ -76,7 +85,7 @@ in {
   }: let
     build = names: extra:
       mkPackage haskellPackages {
-        src = source ([./src/Bin.hs] ++ map (name: ./. + "/${executables.${name}}") names ++ extra.files or []);
+        src = source ([./src/Bin.hs] ++ map (name: programSource executables.${name}) names);
         overrideCabal = {
           pname = "saygo-utils-${lib.head names}";
           isLibrary = false;

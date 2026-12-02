@@ -337,3 +337,20 @@ executable mynix-list-packages
     relude,
     shh,
     text,
+
+executable saysync
+  import: common-options, threaded, bin
+  main-is: src/Saysync/Config.hs
+  other-modules: Saysync.Sync
+  x-runtime-inputs: git, nix
+  build-depends:
+    async,
+    containers,
+    directory,
+    filepath,
+    microaeson,
+    optparse-applicative,
+    relude,
+    shh,
+    text,
+    time,
