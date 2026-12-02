@@ -92,17 +92,6 @@ executable timezones
     time,
     tz,
 
-executable owt
-  import: common-options, threaded
-  main-is: src/owt.hs
-  build-depends:
-    bytestring,
-    cassava,
-    directory,
-    filepath,
-    relude,
-    time,
-
 -- Not threaded, which starts about 1.5 ms faster: it only sets up and execs GHCi.
 executable shhell
   import: common-options
