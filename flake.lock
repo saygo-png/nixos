@@ -252,11 +252,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796191180,
-        "narHash": "sha256-V87sjHnNScMUKHMOjgRyEj/62iZqUtSkR5u2s3L9PKY=",
+        "lastModified": 1796253200,
+        "narHash": "sha256-ECUN5TcufB+mREer8ZFBtgeWg7ieNsIpJck8Hza3zR4=",
         "owner": "saygo-png",
         "repo": "neovim-config",
-        "rev": "5fb7acf80aca978e57b403fec19d4340226a60ab",
+        "rev": "ff7202ce17eddb5775c718de31fa7f4474ad5812",
         "type": "github"
       },
       "original": {
@@ -484,11 +484,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796252884,
-        "narHash": "sha256-uAXNco9h7sZOGl5H+yeEkKt87TOgwohzUyaZqEAebpk=",
+        "lastModified": 1796256946,
+        "narHash": "sha256-jr2S0G7wp7SJNkp7goEpjHk0xLkighZiaObRMKijT/g=",
         "owner": "saygo-png",
         "repo": "saybar",
-        "rev": "74ece507a15d723a8be440c03f9bf107e75d252c",
+        "rev": "72df981df96dbb5a9ee663483490954536bbdac6",
         "type": "github"
       },
       "original": {
@@ -500,11 +500,11 @@
     "saylandSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1796194608,
-        "narHash": "sha256-LFQBu3iUQbzCazkwt2TYyPeuRlj5jej0N8X+Rnm1rhA=",
+        "lastModified": 1796253178,
+        "narHash": "sha256-ltx+KHl02vOUNUOuxVrtOCmiKqT4rjLOXinyErPxs2M=",
         "owner": "saygo-png",
         "repo": "sayland",
-        "rev": "7d1637e9511e0a861c2423cdba0d8bf4c6cbb230",
+        "rev": "6f67f1ed329865f33e5d96f5aedf3a922acafc13",
         "type": "github"
       },
       "original": {
@@ -516,11 +516,11 @@
     "saylandSrc_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1796193449,
-        "narHash": "sha256-+8Nk5sHWmHC6erwvy0r2FkfBLjPhU+CPajBvk91jM7s=",
+        "lastModified": 1796253178,
+        "narHash": "sha256-ltx+KHl02vOUNUOuxVrtOCmiKqT4rjLOXinyErPxs2M=",
         "owner": "saygo-png",
         "repo": "sayland",
-        "rev": "642dc93348fc0df2dfce802cef372fa1a883cb24",
+        "rev": "6f67f1ed329865f33e5d96f5aedf3a922acafc13",
         "type": "github"
       },
       "original": {
@@ -546,11 +546,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796194541,
-        "narHash": "sha256-/D6cKVPBulxUojuzwQ2sno16pglpGVnXiNP13LXylMU=",
+        "lastModified": 1796256905,
+        "narHash": "sha256-UAB3dCt6YCejCPgXS4SpKfPc0wj7Ugh6IfZVm6rLitI=",
         "owner": "saygo-png",
         "repo": "Saywallpaper",
-        "rev": "f0b933bae3a62d1ac9001dee06b9672dd249e311",
+        "rev": "b7b61ec700880573d734c0a6ff5f2d13879c9bb9",
         "type": "github"
       },
       "original": {
@@ -572,11 +572,11 @@
         "tree-sitter-haskell": "tree-sitter-haskell"
       },
       "locked": {
-        "lastModified": 1794341094,
-        "narHash": "sha256-2SJEI5fI+p8tHtdqCfYhyX0ZSOIwuQdSbwdoOQHZ9uw=",
+        "lastModified": 1796191206,
+        "narHash": "sha256-BaPcYDyc2VNy9lTSuv8qjtPwrdxB9OZ44B4LmRoSp6o=",
         "owner": "saygo-png",
         "repo": "simple-tree-sitter-haskell",
-        "rev": "d22a50b509eb9e1e17ea1ea60e2b3c6e52ccc196",
+        "rev": "9c6d2606a77bbe21bf5148a59d3b864b86db4638",
         "type": "github"
       },
       "original": {
