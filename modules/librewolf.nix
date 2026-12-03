@@ -29,6 +29,13 @@ in {
             UserMessaging = {
               SkipOnboarding = true;
             };
+            "3rdparty".Extensions."uBlock0@raymondhill.net".toOverwrite.filters = [
+              # Filter members only shilling
+              ''www.youtube.com##:is(ytd-rich-item-renderer,yt-lockup-view-model):has(.ytBadgeShapeMembership,[aria-label="Vain jäsenille"],[d^="M6 .5a5.5 5.5"])''
+              ''www.youtube.com##ytd-rich-item-renderer:has([d^="M6 .5a5.5 5.5"])''
+              ''www.youtube.com##ytd-rich-item-renderer:has([d^="M6 .5a5.5 5.5"])''
+              ''www.youtube.com##:is(ytd-rich-item-renderer):has(.ytBadgeShapeIcon,[ytBadgeShapeText="Vain jäsenille"])''
+            ];
           };
       });
       inherit configPath;
