@@ -484,11 +484,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796666221,
-        "narHash": "sha256-UVY4lCjr4k6xiFudCm26VGmTvSD3HpV2yqRpLT8vZo0=",
+        "lastModified": 1796708783,
+        "narHash": "sha256-A8hp+IYYq7yktlr6jujGpF4eDqOTaoxMp3uIJZvTOzE=",
         "owner": "saygo-png",
         "repo": "saybar",
-        "rev": "7add61dc13ad69b1f19dc2c529f3ee7078816495",
+        "rev": "2514b2eede84b8ea31a44ebc9cf72d056241d0ae",
         "type": "github"
       },
       "original": {
