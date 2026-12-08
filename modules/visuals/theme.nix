@@ -114,7 +114,12 @@
     stylix.targets.gnome.enable = false;
     stylix.icons = {
       enable = true;
-      package = pkgs.gruvbox-plus-icons;
+      # Its propagatedBuildInputs leave a reference to breeze-icons' dev output, which drags
+      # in qtbase-dev, gtk3-dev and co (~90 MiB). The breeze-icons it inherits from is
+      # installed separately in themeCore.nix.
+      package = pkgs.gruvbox-plus-icons.overrideAttrs (old: {
+        postFixup = (old.postFixup or "") + "rm -r $out/nix-support\n";
+      });
       dark = "Gruvbox-Plus-Dark";
       light = "Gruvbox-Plus-Light";
     };
