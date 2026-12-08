@@ -60,11 +60,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796026689,
-        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
+        "lastModified": 1796676218,
+        "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
+        "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
         "type": "github"
       },
       "original": {
@@ -89,11 +89,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796440728,
-        "narHash": "sha256-QmZK2FJBevC8kdwhhk4lBgvOD8zH32LzhnKUicJdhEQ=",
+        "lastModified": 1796737587,
+        "narHash": "sha256-gEGiPPn/0tFvKIE5yzZ3tArEpJtS9M85F528ekMi42Y=",
         "owner": "saygo-png",
         "repo": "drugTracker2",
-        "rev": "c20a495b486400a5d74d06e95183b200fccb6ac7",
+        "rev": "a2b71fb899a56fb03243082308aeb180e195b92d",
         "type": "github"
       },
       "original": {
@@ -110,11 +110,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1796529807,
-        "narHash": "sha256-ulVMBAQJjP2NoA54Q1GDulzwll+NbAUl3lKQRnLWytk=",
+        "lastModified": 1796702573,
+        "narHash": "sha256-jBRawOV6IFUgUfutWDzXuW8JSiSZTHPwAndRYkhDM5g=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "03b44cde4cd8fdccd0615a23c99c81c5d2662256",
+        "rev": "358306efa2fa10186c98a41d1bfe9ceeb8b1f4a5",
         "type": "gitlab"
       },
       "original": {
@@ -183,11 +183,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796619730,
-        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
@@ -204,11 +204,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796389377,
-        "narHash": "sha256-wKZtqQ8djiYQzrSOHd3hx0i3sL4TzSAzWQi+Da71m5E=",
+        "lastModified": 1796722755,
+        "narHash": "sha256-UUd3UQImsTbw2EUZj5aiUnZ0VXDC4FjnqOprv3QtChs=",
         "owner": "well-typed",
         "repo": "hs-bindgen",
-        "rev": "cc45650ea97250322bccacd98508fce0d81e947f",
+        "rev": "212b8fe24e085ccf75609aa6c15a95ee39accd0f",
         "type": "github"
       },
       "original": {
@@ -252,11 +252,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796666018,
-        "narHash": "sha256-Aseh9eZQJk0bZUEKpr3tk0e5QFT4NCxHG34/81jYrao=",
+        "lastModified": 1796737471,
+        "narHash": "sha256-HM+0iOB852ab8TriEtb2eDcDRZZIyVvWSUdTo2McPKM=",
         "owner": "saygo-png",
         "repo": "neovim-config",
-        "rev": "783965f95c409fd2060aa46d13065daefd50a2b7",
+        "rev": "79e1fd33a260bd96fe2e5f3942f2d2083fba2184",
         "type": "github"
       },
       "original": {
@@ -484,11 +484,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796708783,
-        "narHash": "sha256-A8hp+IYYq7yktlr6jujGpF4eDqOTaoxMp3uIJZvTOzE=",
+        "lastModified": 1796737952,
+        "narHash": "sha256-pRGolLJtHk48mxpfaUiJvMTgP1y9KTu4+ZSAMgjKbiQ=",
         "owner": "saygo-png",
         "repo": "saybar",
-        "rev": "2514b2eede84b8ea31a44ebc9cf72d056241d0ae",
+        "rev": "c1c2061a9ecd6ae827963cedc6ae755f76a5277a",
         "type": "github"
       },
       "original": {
@@ -500,11 +500,11 @@
     "saylandSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1796665959,
-        "narHash": "sha256-YSqFrJE0OkpZX41WTgUyjKSWoT8iqYpi1kTXiZ85/BI=",
+        "lastModified": 1796737434,
+        "narHash": "sha256-UKIobN/PZzUvL6NF3lKRZnn04llkOp8Tpm/8uogHJv4=",
         "owner": "saygo-png",
         "repo": "sayland",
-        "rev": "f35fc04b1e8bf5d16453e263922cdf5ff2b59ac5",
+        "rev": "c471cdd7156ec6fa157b97bb4342056c4e843960",
         "type": "github"
       },
       "original": {
@@ -516,11 +516,11 @@
     "saylandSrc_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1796665959,
-        "narHash": "sha256-YSqFrJE0OkpZX41WTgUyjKSWoT8iqYpi1kTXiZ85/BI=",
+        "lastModified": 1796737434,
+        "narHash": "sha256-UKIobN/PZzUvL6NF3lKRZnn04llkOp8Tpm/8uogHJv4=",
         "owner": "saygo-png",
         "repo": "sayland",
-        "rev": "f35fc04b1e8bf5d16453e263922cdf5ff2b59ac5",
+        "rev": "c471cdd7156ec6fa157b97bb4342056c4e843960",
         "type": "github"
       },
       "original": {
@@ -546,11 +546,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796666127,
-        "narHash": "sha256-7POjHrctUlSDBUpg9r8oYdjO29xN8d9bUhYKUM0NV0Q=",
+        "lastModified": 1796737554,
+        "narHash": "sha256-Y7oF+LiEf7egRV9fIfJHgEpyIUJ7W06Xs91p0s4h40k=",
         "owner": "saygo-png",
         "repo": "Saywallpaper",
-        "rev": "3caf7e8e648f70544e13a272826a7a6dbc47851b",
+        "rev": "a6314912f372966888423dcd93b32a7cd660562e",
         "type": "github"
       },
       "original": {
@@ -572,11 +572,11 @@
         "tree-sitter-haskell": "tree-sitter-haskell"
       },
       "locked": {
-        "lastModified": 1796253224,
-        "narHash": "sha256-LcF3ARo/MB5P7Hyua1fLEShMrHkee7vW4Nk8kqI/ezs=",
+        "lastModified": 1796666143,
+        "narHash": "sha256-nNGSC3JrjReuNNPtdMpR7RrYWl98uBIywAZFTcMxOD8=",
         "owner": "saygo-png",
         "repo": "simple-tree-sitter-haskell",
-        "rev": "d9cbae8f38321b393deb7ff9b27d04982939f769",
+        "rev": "9a6754c64d88b7668bcac5611626c139891e8736",
         "type": "github"
       },
       "original": {
@@ -657,11 +657,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
         "type": "github"
       },
       "original": {
