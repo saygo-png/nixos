@@ -33,6 +33,26 @@
               context = "localBranches";
               output = "log";
             }
+            {
+              key = "<c-a>";
+              description = "Apply selected patch file";
+              commandMenu = [
+                {
+                  key = "a";
+                  command = "git apply {{.SelectedFile.Name | quote}}";
+                  description = "git apply";
+                  context = "files";
+                  output = "log";
+                }
+                {
+                  key = "m";
+                  command = "git am {{.SelectedFile.Name | quote}}";
+                  description = "git am";
+                  context = "files";
+                  output = "log";
+                }
+              ];
+            }
           ];
         };
       };
