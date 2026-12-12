@@ -3,6 +3,7 @@
   pins,
   pkgs,
   config,
+  conUsername,
   ...
 }: {
   const.gamingVars = {
@@ -34,6 +35,8 @@
       ".cache/radv_builtin_shaders"
       ".cache/mesa_shader_cache_db"
       ".cache/mesa_shader_cache"
+
+      ".local/share/mangohud" # benchmark logs
     ];
   };
 
@@ -64,24 +67,59 @@
     })
   ];
 
-  # nixpkgs.overlays = [
-  #   (_: prev: {
-  #     gamescope = prev.gamescope.overrideAttrs (_: {
-  #       # https://github.com/ValveSoftware/gamescope/issues/1924#issuecomment-3725667842
-  #       NIX_CFLAGS_COMPILE = ["-fno-fast-math"];
-  #     });
-  #   })
-  # ];
-
   programs = {
     steam = {
       enable = true;
+      # Steam runs with its own $HOME (steam-home, see xdgDirsEnforcement.nix),
+      # so it never sees ~/.config/MangoHud. Point MangoHud at the generated
+      # file in the store, and mount just that file into Proton's runtime
+      # container (pressure-vessel), which doesn't see /nix/store.
+      package = let
+        mangohudConf = config.home-manager.users.${conUsername}.xdg.configFile."MangoHud/MangoHud.conf".source;
+      in
+        # Merged into the overlay's extraEnv (xdgDirsEnforcement.nix), not replacing it.
+        pkgs.steam.override (prev: {
+          extraEnv =
+            (prev.extraEnv or {})
+            // {
+              MANGOHUD_CONFIGFILE = mangohudConf;
+              PRESSURE_VESSEL_FILESYSTEMS_RO = mangohudConf;
+            };
+        });
       gamescopeSession.enable = true;
       extraCompatPackages = [pins.proton-ge];
     };
   };
 
-  environment.systemPackages = [pkgs.mangohud];
+  # Shift_L+F2 logs 60s, Shift_R+F9 resets the averages, Shift_R+F12 hides it.
+  home-manager.users.${conUsername} = {config, ...}: {
+    programs.mangohud = {
+      enable = true;
+      package = pkgs.mangohud.override {
+        lowerBitnessSupport = false;
+        gamescopeSupport = false;
+        nvidiaSupport = false;
+      };
+      settings = {
+        fps = true;
+        frametime = true;
+        frame_timing = true; # frame-time graph, stutters show as spikes
+        # avg, 1% low, 1% high (MangoHud labels them AVG, 1%, 99%)
+        fps_metrics = ["avg" "0.01" "0.99"];
+        cpu_stats = true;
+        core_load = true; # per-thread load: one pegged thread = CPU-bound
+        gpu_stats = true;
+        vram = true;
+        # Stylix sets font_size=12 with font_scale=1.33, and MangoHud renders
+        # at 12 then stretches it, which blurs the text. Render at full size instead.
+        font_size = lib.mkForce 20;
+        font_size_text = lib.mkForce 20;
+        font_scale = lib.mkForce 1.0;
+        log_duration = 180;
+        output_folder = "${config.xdg.dataHome}/mangohud";
+      };
+    };
+  };
 
   # Windows-style thread synchronization in the kernel, for Proton with
   # PROTON_USE_NTSYNC=1. Cheaper than its fallbacks in CPU-bound games.

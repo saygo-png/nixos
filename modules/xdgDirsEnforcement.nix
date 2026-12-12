@@ -49,6 +49,7 @@ in {
             ".cache/mesa_shader_cache"
             ".cache/mesa_shader_cache_db"
             ".cache/radv_builtin_shaders"
+            ".local/share/mangohud" # benchmark logs (output_folder in gaming.nix)
           ]
           ++ [
             "--unsetenv XDG_CACHE_HOME"
