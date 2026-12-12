@@ -12,7 +12,7 @@
           [General]
           allowMultipleGuiInstances=false
           antialiasingPinZoom=false
-          autoCloseIdleDaemon=false
+          autoCloseIdleDaemon=true
           contrastOpacity=188
           contrastUiColor=${config.lib.stylix.colors.withHashtag.base0A}
           copyOnDoubleClick=true
