@@ -1,4 +1,5 @@
 {
+  lib,
   config,
   conHome,
   conUsername,
@@ -7,6 +8,28 @@
   syncthingCfg = config.services.syncthing;
 in {
   custom.persist.home.cache.directories = [".config/syncthing"];
+
+  # I rarely use it, so start it on demand: `systemctl start syncthing`.
+  # syncthing-init applies the devices and folders below, so run it whenever
+  # syncthing starts instead of at boot.
+  systemd.services = {
+    syncthing.wantedBy = lib.mkForce [];
+    syncthing-init.wantedBy = lib.mkForce ["syncthing.service"];
+  };
+
+  # Lets you start and stop syncthing without a password.
+  security.polkit.extraConfig =
+    # js
+    ''
+      polkit.addRule(function(action, subject) {
+        if (action.id == "org.freedesktop.systemd1.manage-units" &&
+            action.lookup("unit") == "syncthing.service" &&
+            ["start", "stop"].indexOf(action.lookup("verb")) >= 0 &&
+            subject.user == "${conUsername}") {
+          return polkit.Result.YES;
+        }
+      });
+    '';
 
   services.syncthing = {
     enable = true;
