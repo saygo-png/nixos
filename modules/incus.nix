@@ -1,4 +1,12 @@
-{conUsername, ...}: {
+{
+  conUsername,
+  lib,
+  ...
+}: {
+  # lxcfs is only for containers. incus.service already requires it, so let the
+  # socket-activated daemon pull it in instead of starting it at every boot.
+  systemd.services.lxcfs.wantedBy = lib.mkForce [];
+
   virtualisation.incus = {
     enable = true;
     socketActivation = true;
