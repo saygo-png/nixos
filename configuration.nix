@@ -84,6 +84,7 @@ in {
     nixos.enable = false;
     info.enable = false;
     man.cache.enable = false;
+    man.cache.generateAtRuntime = false;
   };
 
   boot.loader.limine.enable = true;
@@ -101,6 +102,8 @@ in {
   # Some programs ignore SIGTERM (notably "winedevice.exe") causing
   # a timeout until SIGKILL. This shortens this window.
   systemd.user.settings.Manager.DefaultTimeoutStopSec = "10s";
+  # Same for system services at shutdown (default 90s).
+  systemd.settings.Manager.DefaultTimeoutStopSec = "10s";
 
   # DNS
   networking.nameservers = ["9.9.9.9" "149.112.112.112"];
