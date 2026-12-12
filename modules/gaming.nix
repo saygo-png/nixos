@@ -3,6 +3,7 @@
   pins,
   pkgs,
   config,
+  conUsername,
   ...
 }: {
   const.gamingVars = {
@@ -34,6 +35,8 @@
       ".cache/radv_builtin_shaders"
       ".cache/mesa_shader_cache_db"
       ".cache/mesa_shader_cache"
+
+      ".local/share/mangohud" # benchmark logs
     ];
   };
 
@@ -64,15 +67,6 @@
     })
   ];
 
-  # nixpkgs.overlays = [
-  #   (_: prev: {
-  #     gamescope = prev.gamescope.overrideAttrs (_: {
-  #       # https://github.com/ValveSoftware/gamescope/issues/1924#issuecomment-3725667842
-  #       NIX_CFLAGS_COMPILE = ["-fno-fast-math"];
-  #     });
-  #   })
-  # ];
-
   programs = {
     steam = {
       enable = true;
@@ -81,7 +75,30 @@
     };
   };
 
-  environment.systemPackages = [pkgs.mangohud];
+  # Shift_L+F2 logs 60s, Shift_R+F9 resets the averages, Shift_R+F12 hides it.
+  home-manager.users.${conUsername} = {config, ...}: {
+    programs.mangohud = {
+      enable = true;
+      package = pkgs.mangohud.override {
+        lowerBitnessSupport = false;
+        gamescopeSupport = false;
+        nvidiaSupport = false;
+      };
+      settings = {
+        fps = true;
+        frametime = true;
+        frame_timing = true; # frame-time graph, stutters show as spikes
+        # avg, 1% low, 1% high (MangoHud labels them AVG, 1%, 99%)
+        fps_metrics = ["avg" "0.01" "0.99"];
+        cpu_stats = true;
+        core_load = true; # per-thread load: one pegged thread = CPU-bound
+        gpu_stats = true;
+        vram = true;
+        log_duration = 60;
+        output_folder = "${config.xdg.dataHome}/mangohud";
+      };
+    };
+  };
 
   # Windows-style thread synchronization in the kernel, for Proton with
   # PROTON_USE_NTSYNC=1. Cheaper than its fallbacks in CPU-bound games.
