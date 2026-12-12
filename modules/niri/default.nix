@@ -95,9 +95,6 @@ in {
         mkNiriService {
           description = "Saywallpaper wallpaper daemon for Niri";
           ExecStart = "${lib.getExe saywallpaper} -i ${conHome}/.config/wallpaper.raw";
-        }
-        // {
-          environment.WAYLAND_DEBUG = "1";
         };
       saybar =
         mkNiriService {
@@ -106,7 +103,6 @@ in {
         }
         // {
           path = [saygoUtils];
-          environment.WAYLAND_DEBUG = "1";
         };
     };
   };
