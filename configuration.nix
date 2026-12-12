@@ -48,6 +48,7 @@ in {
       "osu.nix"
       "git.nix"
       "wob.nix"
+      "cups.nix"
       "rofi.nix"
       "yazi.nix"
       "tmux.nix"
