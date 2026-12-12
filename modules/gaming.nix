@@ -81,6 +81,8 @@
     };
   };
 
+  environment.systemPackages = [pkgs.mangohud];
+
   # Windows-style thread synchronization in the kernel, for Proton with
   # PROTON_USE_NTSYNC=1. Cheaper than its fallbacks in CPU-bound games.
   boot.kernelModules = ["ntsync"];
