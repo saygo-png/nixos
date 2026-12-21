@@ -10,10 +10,49 @@
     name = "lazy-loading";
     text = ''"$@" || read -rp "Failed. Press Enter to close. "'';
   };
+
+  mkLazyDesktopItem = {
+    exec,
+    desktopName,
+    ...
+  } @ args:
+    pkgs.makeDesktopItem (args
+      // {
+        exec = "${lib.getExe config.custom.defaultTerminal.package} --title \"Loading ${desktopName}\" -e ${lib.getExe loading} ${exec}";
+      });
+
+  # some-package -> Some Package
+  titleCase = name: lib.concatMapStringsSep " " lib.toSentenceCase (lib.splitString "-" name);
+
+  # The package's own desktop file can't be used, since reading it would need
+  # the package built. This only looks at its metadata.
+  desktopItem = pkg: let
+    name = lib.getName pkg;
+    overrides = config.custom.lazyDesktopItems.${name} or {};
+  in
+    lib.optional (overrides != null) (mkLazyDesktopItem ({
+        inherit name;
+        desktopName = titleCase name;
+        comment = pkg.meta.description or null;
+        icon = name;
+        exec = "comma-bg ${name}";
+      }
+      // overrides));
 in {
-  options.custom.lazyPackages = lib.mkOption {
-    type = lib.types.listOf lib.types.package;
-    default = [];
+  options.custom = {
+    lazyPackages = lib.mkOption {
+      type = lib.types.listOf lib.types.package;
+      default = [];
+      description = "Packages comma-bg builds when launched. Each gets a desktop entry.";
+    };
+    lazyDesktopItems = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.nullOr (lib.types.attrsOf lib.types.anything));
+      default = {};
+      description = ''
+        makeDesktopItem arguments that override the generated desktop entry of
+        a lazy package, by package name. null leaves the package without one.
+      '';
+    };
   };
 
   config = {
@@ -23,18 +62,9 @@ in {
       pkgs.pitivi
       pkgs.localsend
       pkgs.inkscape
+      pkgs.ungoogled-chromium
     ];
 
-    # A desktop entry for a lazy package. Its command runs in a terminal, so nix
-    # fetching the package is visible, and the window closes once it is done.
-    _module.args.mkLazyDesktopItem = {
-      exec,
-      desktopName,
-      ...
-    } @ args:
-      pkgs.makeDesktopItem (args
-        // {
-          exec = "${lib.getExe config.custom.defaultTerminal.package} --title \"Loading ${desktopName}\" -e ${lib.getExe loading} ${exec}";
-        });
+    environment.systemPackages = lib.concatMap desktopItem config.custom.lazyPackages;
   };
 }

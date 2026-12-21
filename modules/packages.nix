@@ -6,7 +6,6 @@
   saygoUtils,
   conHost,
   conFlakePath,
-  mkLazyDesktopItem,
   ...
 }: {
   # Built once, from the system's pkgs, for every module that uses it. Taking
@@ -28,14 +27,24 @@
     })
   ];
 
+  custom.lazyDesktopItems.hordes-kiosk = {
+    desktopName = "Hordes.io Kiosk";
+    comment = "Launch Hordes.io in fullscreen kiosk mode";
+    categories = ["Game" "Network"];
+  };
+
   environment.systemPackages = [
-    (mkLazyDesktopItem {
-      name = "hordes-kiosk";
-      desktopName = "Hordes.io Kiosk";
-      comment = "Launch Hordes.io in fullscreen kiosk mode";
-      categories = ["Game" "Network"];
-      exec = "comma-bg hordes-kiosk";
-    })
+    (
+      pkgs.appimageTools.wrapType2 rec {
+        name = "TrenchBroom";
+        pname = name;
+        src = "${pkgs.fetchzip {
+          url = "https://github.com/TrenchBroom/TrenchBroom/releases/download/${version}/TrenchBroom-Linux-x86_64-${version}-Release.zip";
+          hash = "sha256-7YIon2C0sLi0dDD3oJJbRuP7F0JzHjWtD1eqwZKdwmk=";
+        }}/TrenchBroom.AppImage";
+        version = "v2026.2";
+      }
+    )
 
     saygoUtils
 

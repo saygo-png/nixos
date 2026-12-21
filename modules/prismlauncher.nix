@@ -1,8 +1,4 @@
-{
-  pkgs,
-  mkLazyDesktopItem,
-  ...
-}: {
+{pkgs, ...}: {
   custom.lazyPackages = [
     (pkgs.prismlauncher.override {
       jdks = [
@@ -13,12 +9,8 @@
       ];
     })
   ];
-  environment.systemPackages = [
-    (mkLazyDesktopItem {
-      name = "prismlauncher";
-      desktopName = "Prism Launcher";
-      categories = ["Game"];
-      exec = "comma-bg prismlauncher";
-    })
-  ];
+  custom.lazyDesktopItems.prismlauncher = {
+    desktopName = "Prism Launcher";
+    categories = ["Game"];
+  };
 }

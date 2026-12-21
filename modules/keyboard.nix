@@ -5,7 +5,6 @@
   conHome,
   conHost,
   conUsername,
-  mkLazyDesktopItem,
   ...
 }: let
   vendor = "8888";
@@ -53,6 +52,13 @@
   };
 in {
   custom.lazyPackages = [browser];
+  # The browser has to be started by the service, which the launcher does.
+  custom.lazyDesktopItems.${lib.getName browser} = {
+    name = "via-kiosk";
+    desktopName = "VIA configurator";
+    comment = "Configure the keyboard with VIA";
+    exec = lib.getExe launcher;
+  };
 
   users.groups.via = {};
 
@@ -79,13 +85,5 @@ in {
     };
   };
 
-  environment.systemPackages = [
-    launcher
-    (mkLazyDesktopItem {
-      name = "via-kiosk";
-      desktopName = "VIA configurator";
-      comment = "Configure the keyboard with VIA";
-      exec = lib.getExe launcher;
-    })
-  ];
+  environment.systemPackages = [launcher];
 }
