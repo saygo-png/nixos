@@ -44,6 +44,7 @@ in {
             ".icons"
             ".local/share/icons"
             ".themes"
+            "builds/phasmoread"
           ]
           ++ map (dir: "--bind $HOME/${dir} $HOME/${dir}") [
             ".cache/mesa_shader_cache"
