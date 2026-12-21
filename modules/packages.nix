@@ -27,6 +27,8 @@
     })
   ];
 
+  custom.persist.home.directories = [".TrenchBroom"];
+
   custom.lazyDesktopItems.hordes-kiosk = {
     desktopName = "Hordes.io Kiosk";
     comment = "Launch Hordes.io in fullscreen kiosk mode";
@@ -36,13 +38,16 @@
   environment.systemPackages = [
     (
       pkgs.appimageTools.wrapType2 rec {
-        name = "TrenchBroom";
-        pname = name;
+        pname = "trenchbroom";
+        version = "v2026.2";
         src = "${pkgs.fetchzip {
           url = "https://github.com/TrenchBroom/TrenchBroom/releases/download/${version}/TrenchBroom-Linux-x86_64-${version}-Release.zip";
           hash = "sha256-7YIon2C0sLi0dDD3oJJbRuP7F0JzHjWtD1eqwZKdwmk=";
         }}/TrenchBroom.AppImage";
-        version = "v2026.2";
+        extraInstallCommands = ''
+          mkdir -p $out/share
+          cp -r ${pkgs.appimageTools.extract {inherit pname version src;}}/usr/share/{applications,icons,mime} $out/share
+        '';
       }
     )
 
