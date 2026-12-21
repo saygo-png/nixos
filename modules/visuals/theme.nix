@@ -26,8 +26,8 @@
         <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
         <fontconfig>
           <match target="font">
-            <test name="family" compare="contains">
-              <string>Courier Prime</string>
+             <test name="file" compare="contains">
+               <string>CourierPrime</string>
             </test>
             <edit name="hinting" mode="assign">
               <bool>true</bool>
