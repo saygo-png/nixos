@@ -28,6 +28,13 @@
               description = "Compare (difftool) with local copy";
             }
             {
+              key = "<c-i>";
+              context = "commits";
+              loadingText = "Pushing...";
+              command = "git push {{.CheckedOutBranch.UpstreamRemote}} {{.SelectedLocalCommit.Hash}}:refs/heads/{{.CheckedOutBranch.UpstreamBranch}}";
+              description = "Push up to certain commit";
+            }
+            {
               key = "F";
               command = "git pull --rebase --autostash {{ SelectedLocalBranch.Name }}";
               context = "localBranches";
