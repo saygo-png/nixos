@@ -499,6 +499,11 @@ in {
         ];
       };
 
+
+      xdg.configFile."nlint/config.yaml".text = ''
+        - ignore: {name: repeatedKeys}
+      '';
+
       xdg.configFile."yapf/style".text = ''
         [style]
           indent_width = 2
