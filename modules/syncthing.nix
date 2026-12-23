@@ -220,10 +220,10 @@ in {
         makePatterns = syncthingFolders:
           concatLines
           (lib.mapAttrsToList (name: folder:
-            if customIgnores ? ${name}
-            then makeSTIgnorePattern folder customIgnores.${name}
-            else makeSTIncludeSharedI folder)
-          syncthingFolders);
+              if customIgnores ? ${name}
+              then makeSTIgnorePattern folder customIgnores.${name}
+              else makeSTIncludeSharedI folder)
+            syncthingFolders);
       in
         lib.hm.dag.entryAfter ["writeBoundary"]
         (concatLines (map (f: f sFolders) [

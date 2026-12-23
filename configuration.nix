@@ -499,7 +499,6 @@ in {
         ];
       };
 
-
       xdg.configFile."nlint/config.yaml".text = ''
         - ignore: {name: repeatedKeys}
       '';

@@ -91,11 +91,10 @@ in {
         };
       };
     in {
-      saywallpaper =
-        mkNiriService {
-          description = "Saywallpaper wallpaper daemon for Niri";
-          ExecStart = "${lib.getExe saywallpaper} -i ${conHome}/.config/wallpaper.raw";
-        };
+      saywallpaper = mkNiriService {
+        description = "Saywallpaper wallpaper daemon for Niri";
+        ExecStart = "${lib.getExe saywallpaper} -i ${conHome}/.config/wallpaper.raw";
+      };
       saybar =
         mkNiriService {
           description = "Saybar status bar for Niri";
