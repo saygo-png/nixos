@@ -279,11 +279,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797840406,
-        "narHash": "sha256-0BDfeLnVZP0Fprmb3NwuUD6l1lbo6g8kP13no3a26g8=",
+        "lastModified": 1798005717,
+        "narHash": "sha256-icOW1uyQqvCb7VrX8O6VOj2zbmrbXJ9isn0fQI9B2o4=",
         "owner": "saygo-png",
         "repo": "neovim-config",
-        "rev": "bd9a942c1fae32b526c3b4a442b81660f775fe10",
+        "rev": "4349f21773a1d118bfef38632c55e29c6159499c",
         "type": "github"
       },
       "original": {
@@ -507,11 +507,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797497220,
-        "narHash": "sha256-tbNbnsLM89eYyTH1Pxwwp4MwOteL6zT/8UKmEF2hwtE=",
+        "lastModified": 1798005526,
+        "narHash": "sha256-HMpZpbLUK+aJX60c09lIfzOdGQmHBZfor1+ccLBoM0U=",
         "owner": "saygo-png",
         "repo": "nlint",
-        "rev": "842d9600975cac4f41e3f22286a5ce0a1ba48a20",
+        "rev": "af493d50c871a94e43556a5956b907934baca9f3",
         "type": "github"
       },
       "original": {

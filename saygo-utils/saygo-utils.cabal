@@ -341,5 +341,6 @@ executable saysync
     optparse-applicative,
     relude,
     shh,
+    temporary,
     text,
     time,

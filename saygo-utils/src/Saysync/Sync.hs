@@ -24,7 +24,7 @@ module Saysync.Sync (
 
 import Bin
 import Control.Concurrent.Async (forConcurrently)
-import Control.Exception (try)
+import Control.Exception (bracket_, try)
 import Data.Aeson.Micro (Value (..), decodeStrict, encode)
 import Data.Map.Strict qualified as Map
 import Data.Text qualified as T
@@ -36,6 +36,7 @@ import System.Directory (doesFileExist, getHomeDirectory, withCurrentDirectory)
 import System.Environment (setEnv)
 import System.FilePath (takeFileName, (</>))
 import System.IO (hIsTerminalDevice, hSetEncoding, utf8)
+import System.IO.Temp (withSystemTempDirectory)
 
 default (ByteString)
 
@@ -82,7 +83,8 @@ check step = modify (\steps -> steps{checks = steps.checks <> [step]})
 
 -- * Hooks
 
--- | A step run in the project's directory. A failing command fails it.
+-- | A step run in a temporary worktree of the project, so without its ignored
+-- files. A failing command fails it.
 data Hook = Hook
   { name :: Text
   , run :: IO ()
@@ -302,33 +304,55 @@ staleness now time
   where
     days = (now - time) `div` 86400
 
--- | Skips a project with uncommitted changes, which a commit would take in.
+-- | Skips a project with uncommitted changes, which the update wouldn't include.
 updateRepo :: Bool -> Repo -> IO Cell
-updateRepo push repo = ifM (isDirty repo.dir) (pure (yellow, "skipped, it has uncommitted changes")) (withCurrentDirectory repo.dir (runSteps push repo))
-
--- | Runs the updates, then commits them once the checks pass.
-runSteps :: Bool -> Repo -> IO Cell
-runSteps push repo = do
+updateRepo push repo = ifM (isDirty repo.dir) (pure (yellow, "skipped, it has uncommitted changes")) $ do
   say ""
   say (paint bold ("━━ " <> repo.name))
-  updateFailure <- runHooks repo.steps.updates
-  changed <- isDirty repo.dir
-  checkFailure <- if changed && isNothing updateFailure then runHooks repo.steps.checks else pure Nothing
-  case (updateFailure <|> checkFailure, changed) of
-    (Just failed, _) -> pure (red, failed <> " failed, the changes are left uncommitted")
-    (Nothing, False) -> if push then pushRepo repo else pure (dim, "up to date")
-    (Nothing, True) -> do
-      commit repo
-      if push then pushRepo repo else pure (green, "committed")
+  result <- withWorktree repo (runSteps repo)
+  case result of
+    Left failed -> pure (red, failed <> ", nothing was changed")
+    Right updated
+      | push -> pushRepo repo
+      | updated -> pure (green, "committed")
+      | otherwise -> pure (dim, "up to date")
 
--- | Commits everything, with the updated inputs in the message.
-commit :: Repo -> IO ()
-commit repo = do
-  newInputs <- readLock repo.dir
+-- | Runs this in a temporary worktree of the project's last commit, which is
+-- removed after, even when interrupted.
+withWorktree :: Repo -> (FilePath -> IO a) -> IO a
+withWorktree repo act = withSystemTempDirectory "saysync" $ \temporary -> do
+  let worktree = temporary </> toString repo.name
+      add = git "-C" repo.dir "worktree" "add" "--quiet" "--detach" worktree "HEAD"
+      remove = void . tryFailure $ git "-C" repo.dir "worktree" "remove" "--force" worktree
+  bracket_ add remove (withCurrentDirectory worktree (act worktree))
+
+-- | Runs the updates in the worktree, and once the checks pass, commits them and
+-- moves the project to that commit. Gives whether there was anything to commit,
+-- or what failed.
+runSteps :: Repo -> FilePath -> IO (Either Text Bool)
+runSteps repo worktree = runExceptT $ do
+  hooks repo.steps.updates
+  changed <- lift (isDirty worktree)
+  when changed $ do
+    hooks repo.steps.checks
+    step "commit" (commit repo worktree)
+    new <- lift (gitOutput worktree ["rev-parse", "HEAD"])
+    -- Fails without changing anything if the project got other commits, or
+    -- changes to the same files, in the meantime.
+    step "fast-forward" (git "-C" repo.dir "merge" "--quiet" "--ff-only" (toString new))
+  pure changed
+  where
+    hooks = ExceptT . fmap (maybe (Right ()) (Left . (<> " failed"))) . runHooks
+    step name = ExceptT . fmap (first (const (name <> " failed"))) . try @Failure
+
+-- | Commits everything in the worktree, with the updated inputs in the message.
+commit :: Repo -> FilePath -> IO ()
+commit repo worktree = do
+  newInputs <- readLock worktree
   let updated = [input.name | input <- newInputs, input `notElem` repo.inputs]
       message = "update " <> if null updated then "inputs" else T.intercalate ", " updated
-  git "-C" repo.dir "add" "--all"
-  git "-C" repo.dir "commit" "--quiet" "--message" (toString message)
+  git "-C" worktree "add" "--all"
+  git "-C" worktree "commit" "--quiet" "--message" (toString message)
 
 pushRepo :: Repo -> IO Cell
 pushRepo repo = do
