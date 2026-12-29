@@ -12,6 +12,7 @@
         enable = true;
         settings = {
           gui.border = "single";
+          update.method = "never";
           git = {
             overrideGpg = true;
             commit.signOff = true;

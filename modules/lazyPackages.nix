@@ -56,6 +56,22 @@ in {
   };
 
   config = {
+    # Without this chromium asks to unlock the keyring, which autologin leaves
+    # locked. Only changes the wrapper, so the browser isn't rebuilt.
+    nixpkgs.overlays = [
+      (_final: prev: {
+        ungoogled-chromium = prev.ungoogled-chromium.override {
+          commandLineArgs = "--password-store=basic";
+        };
+      })
+    ];
+
+    # Only writes policies, doesn't install chromium.
+    programs.chromium = {
+      enable = true;
+      extraOpts.PasswordManagerEnabled = false;
+    };
+
     custom.lazyPackages = [
       pkgs.blender
       pkgs.audacity
