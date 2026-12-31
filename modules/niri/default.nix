@@ -47,11 +47,8 @@ in {
           // {
             cargoArtifacts = craneLib.buildDepsOnly (common // {buildPhaseCargoCommand = "cargoWithProfile build ${common.cargoExtraArgs}";});
             patches = [
-              (lib.my.relativeToRoot "modules/niri/patches/transparent-fullscreen-pr.patch")
               (lib.my.relativeToRoot "modules/niri/patches/float-over-fullscreen.patch")
               (lib.my.relativeToRoot "modules/niri/patches/dynamic-zoom.patch")
-              # Stops a held key repeating only when it is released, not on any release.
-              (lib.my.relativeToRoot "modules/niri/patches/key-repeat.patch")
             ];
             inherit (prev.niri) outputs postPatch passthru meta;
             nativeBuildInputs = common.nativeBuildInputs ++ [final.installShellFiles];

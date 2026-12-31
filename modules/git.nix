@@ -16,7 +16,10 @@
           git = {
             overrideGpg = true;
             commit.signOff = true;
-            branchLogCmd = "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --";
+            branchLogs = [
+              {customLogCommand = "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --";}
+              {} # Lazygit's built-in log
+            ];
             diffRenderers = [
               {command = "delta --dark --paging=never";}
             ];
