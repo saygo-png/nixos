@@ -580,6 +580,7 @@
         "stylix": "stylix",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix",
+        "ublock": "ublock",
         "zlequalizer": "zlequalizer"
       }
     },
@@ -784,6 +785,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "ublock": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798653183,
+        "narHash": "sha256-jAS31rlyAfCmW3s/ZQAWEJ1VkFwPomuNzPCK3IQOSP0=",
+        "owner": "gorhill",
+        "repo": "uBlock",
+        "rev": "c25d489eaa34bf97d1188d5cf0ac1b0de0e76452",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gorhill",
+        "repo": "uBlock",
         "type": "github"
       }
     },

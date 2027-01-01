@@ -1,8 +1,8 @@
 {
   "haskell-language-server": {
-    "input": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "input": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
     "name": "haskell-language-server-2.15.0.0",
-    "path": "/nix/store/c5p9rp5b6g2k3hl9nzvy0yldwznchg4f-haskell-language-server-2.15.0.0",
+    "path": "/nix/store/v2h4y5m5chhbaxd8c5nw7klvh5x2g2q6-haskell-language-server-2.15.0.0",
     "version": "2.15.0.0"
   },
   "mesa": {
