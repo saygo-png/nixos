@@ -122,11 +122,6 @@
     # Don't add --no-first-run, chromium ignores initialPrefs with it.
     "--no-default-browser-check"
 
-    # Ungoogled chromium turns translation off unless it's given the server.
-    # It's only used from the right click menu, it doesn't offer it by itself.
-    "--translate-script-url=https://translate.googleapis.com/translate_a/element.js"
-    "--translate-security-origin=https://translate.googleapis.com/"
-
     # Niri closes windows, and there's only one profile.
     "--hide-window-buttons"
     "--show-avatar-button=never"
@@ -153,17 +148,9 @@ in {
   # Only changes the wrapper, so the browser isn't rebuilt.
   nixpkgs.overlays = [
     (_final: prev: {
-      ungoogled-chromium =
-        (prev.ungoogled-chromium.override {
-          commandLineArgs = lib.concatStringsSep " " flags;
-        }).overrideAttrs (old: {
-          # Translation needs some key to be set, but google doesn't check it.
-          buildCommand =
-            old.buildCommand
-            + ''
-              wrapProgram $out/bin/chromium --set-default GOOGLE_API_KEY unused
-            '';
-        });
+      ungoogled-chromium = prev.ungoogled-chromium.override {
+        commandLineArgs = lib.concatStringsSep " " flags;
+      };
     })
   ];
 
