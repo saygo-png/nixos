@@ -81,7 +81,7 @@ layout {
 }
 
 spawn-at-startup "alacritty"
-spawn-at-startup "librewolf"
+spawn-at-startup "chromium-browser"
 spawn-at-startup "vesktop"
 environment {
   NIXOS_OZONE_WL "1"
@@ -93,7 +93,7 @@ environment {
 }
 
 window-rule {
-    match at-startup=true app-id="librewolf"
+    match at-startup=true app-id="^chromium-browser$"
     open-on-workspace "b"
 }
 
@@ -139,12 +139,14 @@ window-rule {
 
 window-rule {
     match app-id=r#"(firefox|librewolf)$"# title="^Picture-in-Picture$"
+    match title="^Picture in picture$"
     open-floating true
     float-above-fullscreen true
 }
 
 window-rule {
     match app-id=r#"(firefox|librewolf)$"# title="^Picture-in-Picture$"
+    match title="^Picture in picture$"
     open-floating true
 }
 
@@ -180,7 +182,7 @@ binds {
 
   Mod+Return hotkey-overlay-title="Terminal" { spawn "alacritty"; }
   Mod+Space hotkey-overlay-title="Rofi" { spawn "rofi" "-show" "drun"; }
-  Mod+B hotkey-overlay-title="Browser" { spawn "librewolf"; }
+  Mod+B hotkey-overlay-title="Browser" { spawn "chromium-browser"; }
   Mod+R hotkey-overlay-title="Recording" { spawn "saygo-record"; }
 
   XF86AudioRaiseVolume allow-when-locked=true { spawn "volume" "up"; }

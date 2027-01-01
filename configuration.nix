@@ -66,6 +66,7 @@ in {
       "incus.nix"
       "alacritty.nix"
       "librewolf.nix"
+      "chromium.nix"
       "syncthing.nix"
       "neovim.nix"
 
@@ -252,7 +253,8 @@ in {
   environment.variables = rec {
     # Default programs.
     PAGER = "moor";
-    BROWSER = "librewolf";
+    # Also the name of its desktop file, for mimeapps.nix.
+    BROWSER = "chromium-browser";
     OPENER = "xdg-open";
     EDITOR = lib.mkDefault (lib.getExe' pkgs.vis "vis");
 

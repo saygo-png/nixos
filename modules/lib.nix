@@ -18,7 +18,6 @@
   }:
     pkgs.writeShellScriptBin name ''
       exec ${lib.getExe pkgs.ungoogled-chromium} ${lib.escapeShellArgs ([
-          "--no-first-run"
           "--disable-features=TranslateUI"
           "--no-default-browser-check"
         ]

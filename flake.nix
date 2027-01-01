@@ -139,6 +139,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Chromium extensions, see modules/chromium.nix.
+    ublock = {
+      url = "github:gorhill/uBlock";
+      flake = false;
+    };
+
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
